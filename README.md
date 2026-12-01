@@ -1,2 +1,70 @@
-# peru-earthquakes-analysis
-Exploratory analysis of Peru's seismic catalog (IGP, 1960–2021) using Excel and Tableau.
+# 🌎 Earthquakes in Peru (1960–2025)
+
+Exploratory analysis of the official seismic catalog of the **Instituto Geofísico del Perú (IGP)**: 24,281 earthquakes recorded over 65 years.
+
+**Tools:** Excel (Power Query, PivotTables) · Tableau Public
+
+👉 **[Interactive map on Tableau Public](https://public.tableau.com/app/profile/victor.documet/viz/SismosenPeru1960-2025/Mapadesismos?publish=yes)**
+
+![Map](images/05_mapa.png)
+
+## 📊 Key findings
+- Earthquakes get **deeper from the coast toward the Amazon**, tracing the Nazca plate as it sinks beneath South America.
+- **3 out of 4** recorded earthquakes have magnitude 4.0–4.9.
+- Only **303** reached magnitude 6 or more, and **37** exceeded magnitude 7.
+- About **half of the strong earthquakes (M6+) are shallow** (≤70 km), the most dangerous type.
+- Yearly peaks match major earthquakes and their aftershocks: **Áncash 1970, Nazca 1996, Arequipa 2001 and Pisco 2007**.
+- There is **no seasonality**: every month is within ±12% of the average.
+
+## 🗂️ Data
+- **Source:** [Catálogo Sísmico desde 1960, IGP](https://www.datosabiertos.gob.pe/dataset/cat%C3%A1logo-s%C3%ADsmico-desde-1960-instituto-geof%C3%ADsico-del-per%C3%BA-igp) — Plataforma Nacional de Datos Abiertos
+- **License:** Open Data Commons Attribution License. Data © Instituto Geofísico del Perú (IGP)
+- **Records:** 24,281 earthquakes after cleaning
+- **Fields:** date and time (UTC), latitude, longitude, depth (km), magnitude
+- **Data dictionary:** [`data/IGP_diccionario_datos.xlsx`](data/IGP_diccionario_datos.xlsx)
+
+## 🔍 Questions & findings
+
+### 1. Where are earthquakes concentrated?
+![Map](images/05_mapa.png)
+
+Earthquakes follow the **subduction of the Nazca plate** beneath the South American plate. Shallow earthquakes (red) cluster along the coast and offshore, intermediate ones (orange) lie beneath the Andes, and deep ones (blue) concentrate in the east, near the border with Brazil. **Depth increases from west to east** as the Nazca plate sinks under the continent.
+
+### 2. How many earthquakes were recorded per year?
+![Earthquakes per year](images/01_sismos_por_anio.png)
+
+The total number of recorded earthquakes grows over time, mainly because the seismic network expanded and now detects more small events.
+
+![M5+ earthquakes per year](images/01b_sismos_m5_por_anio.png)
+
+Looking only at magnitude 5+ (5,102 events), the count is more stable. The peaks match major earthquakes and their aftershock sequences: **1970** (Áncash), **1996** (Nazca), **2001** (Arequipa, the highest with 242) and **2007** (Pisco).
+
+### 3. How are magnitudes distributed?
+![Magnitudes](images/02_magnitudes.png)
+
+**75%** of recorded earthquakes have magnitude 4.0–4.9, and only **1.25%** reached magnitude 6 or more. Earthquakes below magnitude 4 are just **4%** of the catalog, even though small quakes are far more frequent in nature. This shows the catalog does not capture all small events: it is reliable from roughly magnitude 4 upward.
+
+### 4. Are strong earthquakes (M6+) shallow or deep?
+![Depth](images/03_profundidad.png)
+
+Of the 303 earthquakes of magnitude 6+, **52%** were shallow (≤70 km), **35%** intermediate (70–300 km) and **12%** deep (>300 km). Shallow earthquakes are the most damaging because their energy reaches the surface with less attenuation.
+
+### 5. Are some months more active than others?
+![By month](images/04_por_mes.png)
+
+No. The average is **2,023 earthquakes per month**, and every month is within ±12% of it. Small differences are explained by aftershock sequences (e.g. Arequipa in June 2001, Pisco in August 2007) and by the number of days in each month.
+
+## ⚠️ Data limitations
+- **Detection improved over time:** early decades only recorded larger earthquakes, with less precise coordinates.
+- **Small earthquakes are under-recorded:** the catalog is reliable from about magnitude 4.
+- **2025 is a partial year.**
+- The catalog has no records for 2024.
+- Times were converted from UTC to Lima time (UTC−5) for the month and hour analysis.
+
+## ⚙️ Process
+1. **Raw data** downloaded from the open data portal (`data/raw/`)
+2. **Cleaning in Power Query:** data types, UTC date/time conversion, Lima time (UTC−5), removed nulls and duplicates, added year/month/hour, magnitude ranges and depth classes (`data/clean/`)
+3. **Analysis** with PivotTables (`excel/`)
+4. **Map** in Tableau Public
+
+## 📁 Repository structure
