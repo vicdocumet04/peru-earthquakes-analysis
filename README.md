@@ -68,3 +68,21 @@ No. The average is **2,023 earthquakes per month**, and every month is within ±
 4. **Map** in Tableau Public
 
 ## 📁 Repository structure
+```
+├── data/
+│   ├── raw/          Original IGP catalog (CSV)
+│   ├── clean/        Cleaned dataset (CSV)
+│   └── IGP_diccionario_datos.xlsx
+├── excel/            Power Query + PivotTable analysis
+└── images/           Charts and map
+```
+
+## 🚀 Next steps
+- Redo the analysis in **Python (pandas)** and **SQL**
+- Compare with the USGS catalog
+
+---
+
+🇪🇸 *Análisis exploratorio del catálogo sísmico oficial del IGP (1960–2025) con Excel y Tableau. 24,281 sismos analizados: los sismos se hacen más profundos de la costa hacia la selva (subducción de la placa de Nazca), 3 de cada 4 tienen magnitud entre 4.0 y 4.9, la mitad de los sismos fuertes son superficiales y los picos anuales coinciden con los grandes terremotos de Áncash, Nazca, Arequipa y Pisco.*
+
+**Author:** Victor Documet · [LinkedIn](https://www.linkedin.com/in/victordocumet) · [GitHub](https://github.com/vicdocumet04)
