@@ -80,9 +80,10 @@ Python also made it easy to go further, with **west–east depth profiles** that
 
 ## ⚙️ Process
 1. **Raw data** downloaded from the open data portal (`data/raw/`)
-2. **Cleaning in Power Query:** data types, UTC date/time conversion, Lima time (UTC−5), removed nulls and duplicates, added year/month/hour, magnitude ranges and depth classes (`data/clean/`)
+2. **Cleaning in Power Query:** data types, UTC date/time conversion, Lima time (UTC−5), removed 8 duplicates rows, added year/month/hour, magnitude ranges and depth classes (`data/clean/`)
 3. **Analysis** with PivotTables (`excel/`)
 4. **Map** in Tableau Public
+5. **Python version** reproducing the full analysis, plus depth profiles (`notebooks/`)
 
 ## 📁 Repository structure
 ```
