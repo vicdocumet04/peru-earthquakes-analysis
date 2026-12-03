@@ -1,8 +1,7 @@
 # 🌎 Earthquakes in Peru (1960–2025)
 
 Exploratory analysis of the official seismic catalog of the **Instituto Geofísico del Perú (IGP)**: 24,281 earthquakes recorded over 65 years.
-
-**Tools:** Excel (Power Query, PivotTables) · Tableau Public
+**Tools:** Excel (Power Query, PivotTables) · Python (pandas, matplotlib) · Tableau Public
 
 👉 **[Interactive map on Tableau Public](https://public.tableau.com/app/profile/victor.documet/viz/SismosenPeru1960-2025/Mapadesismos?publish=yes)**
 
@@ -10,6 +9,8 @@ Exploratory analysis of the official seismic catalog of the **Instituto Geofísi
 
 ## 📊 Key findings
 - Earthquakes get **deeper from the coast toward the Amazon**, tracing the Nazca plate as it sinks beneath South America.
+- The Nazca plate **flattens at ~100 km depth under central Peru** (flat-slab subduction), while in the south it dives steadily.
+- Deep earthquakes (>300 km) are rare (145 in total), but **1 in 4 reaches magnitude 6+**, compared to 1 in 100 among shallow ones.
 - **3 out of 4** recorded earthquakes have magnitude 4.0–4.9.
 - Only **303** reached magnitude 6 or more, and **37** exceeded magnitude 7.
 - About **half of the strong earthquakes (M6+) are shallow** (≤70 km), the most dangerous type.
@@ -19,7 +20,7 @@ Exploratory analysis of the official seismic catalog of the **Instituto Geofísi
 ## 🗂️ Data
 - **Source:** [Catálogo Sísmico desde 1960, IGP](https://www.datosabiertos.gob.pe/dataset/cat%C3%A1logo-s%C3%ADsmico-desde-1960-instituto-geof%C3%ADsico-del-per%C3%BA-igp) — Plataforma Nacional de Datos Abiertos
 - **License:** Open Data Commons Attribution License. Data © Instituto Geofísico del Perú (IGP)
-- **Records:** 24,281 earthquakes after cleaning
+- **Records:** 24,289 in the raw file → 24,281 after removing 8 duplicate rows (no missing values)
 - **Fields:** date and time (UTC), latitude, longitude, depth (km), magnitude
 - **Data dictionary:** [`data/IGP_diccionario_datos.xlsx`](data/IGP_diccionario_datos.xlsx)
 
@@ -61,6 +62,22 @@ No. The average is **2,023 earthquakes per month**, and every month is within ±
 - The catalog has no records for 2024.
 - Times were converted from UTC to Lima time (UTC−5) for the month and hour analysis.
 
+## 🐍 Python version
+
+The same analysis, reproduced in Python (pandas + matplotlib): [`notebooks/01_sismos_python.ipynb`](notebooks/01_sismos_python.ipynb). Both versions return **exactly the same results** (validation table at the end of the notebook).
+
+Python also made it easy to go further, with **west–east depth profiles** that show how the Nazca plate sinks beneath South America:
+
+| Central Peru (lat. −16° to −10°) | Southern Peru (lat. −18.5° to −15°) |
+| --- | --- |
+| ![Central profile](images/python/06_perfil_placa.png) | ![Southern profile](images/python/06b_perfil_sur.png) |
+| The plate **flattens at ~100 km** for hundreds of km inland (flat-slab subduction), then dives again. Deep earthquakes reappear at 550–750 km. | The plate **dives steadily** from ~70 to ~270 km, with no flat segment and no deep earthquakes. |
+
+**To run it:**
+1. `python3 -m venv .venv && source .venv/bin/activate`
+2. `pip install -r requirements.txt`
+3. Open the notebook in VS Code or Jupyter.
+
 ## ⚙️ Process
 1. **Raw data** downloaded from the open data portal (`data/raw/`)
 2. **Cleaning in Power Query:** data types, UTC date/time conversion, Lima time (UTC−5), removed nulls and duplicates, added year/month/hour, magnitude ranges and depth classes (`data/clean/`)
@@ -71,14 +88,18 @@ No. The average is **2,023 earthquakes per month**, and every month is within ±
 ```
 ├── data/
 │   ├── raw/          Original IGP catalog (CSV)
-│   ├── clean/        Cleaned dataset (CSV)
+│   ├── clean/        Cleaned datasets (Excel and Python versions)
 │   └── IGP_diccionario_datos.xlsx
 ├── excel/            Power Query + PivotTable analysis
-└── images/           Charts and map
+├── notebooks/        Python analysis (pandas + matplotlib)
+├── images/           Excel/Tableau charts and map
+│   └── python/       Python charts and depth profiles
+└── requirements.txt  Python dependencies
 ```
 
 ## 🚀 Next steps
-- Redo the analysis in **Python (pandas)** and **SQL**
+- Redo the analysis in **SQL** (PostgreSQL)
+- Add a country outline to the Python map with **geopandas**
 - Compare with the USGS catalog
 
 ---
